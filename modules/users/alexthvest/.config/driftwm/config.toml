@@ -1,3 +1,4 @@
 [keybindings]
 "mod+return" = "exec foot"
+"mod+d" = "exec fuzzel"
 "mod+ctrl+shift+q" = "quit"

@@ -12,6 +12,7 @@ in
       ./_hardware.nix
       nixos.profile-desktop
       nixos.driftwm
+      nixos.regreet
       nixos.alexthvest
     ];
 

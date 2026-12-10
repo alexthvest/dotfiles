@@ -21,7 +21,10 @@ in
       homeManager.dotfiles
       homeManager.bash
       homeManager.foot
+      homeManager.fuzzel
       homeManager.git
+      homeManager.lxqt-policykit-agent
+      homeManager.mako
     ];
 
     home = {
