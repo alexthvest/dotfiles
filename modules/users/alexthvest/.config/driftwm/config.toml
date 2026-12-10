@@ -1,0 +1,3 @@
+[keybindings]
+"mod+return" = "exec foot"
+"mod+ctrl+shift+q" = "quit"

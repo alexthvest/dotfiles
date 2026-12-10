@@ -1,0 +1,6 @@
+[user]
+	name = alexthvest
+	email = alexthvest@proton.me
+
+[init]
+	defaultBranch = main
