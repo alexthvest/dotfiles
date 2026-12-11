@@ -14,6 +14,7 @@ in
       nixos.nvidia
       nixos.driftwm
       nixos.regreet
+      nixos.throne
       nixos.alexthvest
     ];
 

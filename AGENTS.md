@@ -7,9 +7,13 @@
 - Put reusable features in `modules/features/`. Use `system/` for system services and settings, `programs/` for individual applications, and `home/` for shared Home Manager infrastructure such as dotfile installation.
 - Keep account settings and Home Manager imports in `modules/users/<user>/default.nix`. Put managed files in that user's `.home/` or `.config/` directory, mirroring their destination paths. For example, `.home/.inputrc` becomes `~/.inputrc`.
 
-## How to Wire Modules
+## Dendritic Module Pattern
 
-The flake discovers Nix modules under `modules/` and excludes managed dotfiles under `.home/` and `.config/` from discovery. Register reusable modules under `flake.modules.nixos` or `flake.modules.homeManager`, then import them from the host, profile, or user configuration that needs them. For example, the desktop machine imports the NixOS DriftWM module, and the user configuration imports the Home Manager Foot module.
+Follow the dendritic pattern for every configuration change. Organize settings by feature. When a feature needs both NixOS and Home Manager settings, define both module exports in the same feature file.
+
+- Write files discovered under `modules/` as flake-parts modules. `flake.nix` delegates discovery to `import-tree`, which skips underscore-prefixed files. The discovery filter also excludes managed dotfiles under `.home/` and `.config/`.
+- Export NixOS and Home Manager modules under `flake.modules.nixos.<name>` and `flake.modules.homeManager.<name>`, respectively. Keep application and service options inside the appropriate export.
+- Compose modules by importing the named exports from `config.flake.modules` in the host, profile, or user module that needs them. The desktop machine imports `nixos.driftwm`, and the user module imports `homeManager.foot`. Use direct local path imports for deliberately excluded files such as `./_hardware.nix`.
 
 Follow the surrounding Nix style, with two-space indentation, descriptive lowercase filenames, and `machine-<host>` and `profile-<role>` module names. Use each application's native format for its dotfiles.
 
