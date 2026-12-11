@@ -25,6 +25,7 @@ in
       homeManager.git
       homeManager.lxqt-policykit-agent
       homeManager.mako
+      homeManager.firefox
     ];
 
     home = {

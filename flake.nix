@@ -10,6 +10,8 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
+
     driftwm.url = "github:malbiruk/driftwm";
     driftwm.inputs.nixpkgs.follows = "nixpkgs";
   };

@@ -9,6 +9,7 @@ in
       nixos.grub
       nixos.pipewire
       nixos.home-manager
+      nixos.flatpak
     ];
   };
 }

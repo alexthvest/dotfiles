@@ -1,0 +1,19 @@
+{
+  "policies": {
+    "EnableTrackingProtection": {
+      "Category": "standard"
+    },
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "FirefoxHome": {
+      "SponsoredTopSites": false,
+      "SponsoredStories": false,
+      "Locked": true
+    },
+    "FirefoxSuggest": {
+      "SponsoredSuggestions": false,
+      "Locked": true
+    },
+    "SearchSuggestEnabled": false
+  }
+}
