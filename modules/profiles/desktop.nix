@@ -6,6 +6,7 @@ in
   flake.modules.nixos.profile-desktop = {
     imports = [
       nixos.profile-base
+      nixos.grub
       nixos.pipewire
       nixos.home-manager
     ];

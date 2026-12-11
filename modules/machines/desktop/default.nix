@@ -11,6 +11,7 @@ in
     imports = [
       ./_hardware.nix
       nixos.profile-desktop
+      nixos.nvidia
       nixos.driftwm
       nixos.regreet
       nixos.alexthvest
@@ -21,7 +22,10 @@ in
       useDHCP = true;
     };
 
-    nixpkgs.hostPlatform = "x86_64-linux";
+    time = {
+      timeZone = "Europe/Moscow";
+      hardwareClockInLocalTime = true;
+    };
 
     # Keep the installer's value if adopting an existing NixOS installation.
     system.stateVersion = "26.11";
