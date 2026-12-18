@@ -12,6 +12,8 @@
 
     driftwm.url = "github:malbiruk/driftwm";
     driftwm.inputs.nixpkgs.follows = "nixpkgs";
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
   };
 
   outputs =

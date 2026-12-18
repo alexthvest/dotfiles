@@ -8,6 +8,7 @@ in
       imports = [
         user.alexthvest-git
         user.alexthvest-zed
+        user.alexthvest-firefox
       ];
 
       isNormalUser = true;

@@ -8,6 +8,7 @@ in
       nixos.base
       nixos.pipewire
       nixos.users
+      nixos.flatpak
     ];
   };
 }
