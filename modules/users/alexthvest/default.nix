@@ -9,7 +9,7 @@ in
         user.alexthvest-git
         user.alexthvest-zed
         user.alexthvest-firefox
-        user.alexthvest-devenv
+        user.distrobox
       ];
 
       isNormalUser = true;
