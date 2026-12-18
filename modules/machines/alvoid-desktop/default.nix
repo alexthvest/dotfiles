@@ -7,6 +7,7 @@ in
     imports = [
       ./_hardware.nix
       nixos.desktop
+      nixos.podman
       nixos.driftwm
       nixos.grub
       nixos.nvidia
