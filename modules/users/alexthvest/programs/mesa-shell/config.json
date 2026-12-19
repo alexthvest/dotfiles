@@ -1,0 +1,12 @@
+{
+  "font": {
+    "name": "Terminess Nerd Font",
+    "size": "14"
+  },
+  "wallpaper": {
+    "dark": "assets/wallpaper-dark.png",
+    "light": "assets/wallpaper-light.jpg"
+  },
+  "position": "top",
+  "border": 1
+}

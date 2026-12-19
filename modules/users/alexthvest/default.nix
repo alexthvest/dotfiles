@@ -7,6 +7,7 @@ in
     users.users.alexthvest = { ... }: {
       imports = [
         user.alexthvest-niri
+        user.alexthvest-mesa-shell
         user.alexthvest-git
         user.alexthvest-zed
         user.alexthvest-firefox

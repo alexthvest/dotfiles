@@ -16,7 +16,15 @@ layout {
     gaps 12
     default-column-width { proportion 0.5; }
     focus-ring { width 2; }
+    background-color "transparent"
 }
+
+layer-rule {
+    match namespace="^mesa-wallpaper$"
+    place-within-backdrop true
+}
+
+spawn-at-startup "mshell" "run"
 
 prefer-no-csd
 
@@ -29,7 +37,18 @@ window-rule {
 
 binds {
     Mod+Return hotkey-overlay-title="Open terminal" { spawn "foot"; }
-    Mod+D hotkey-overlay-title="Run application" { spawn "fuzzel"; }
+    Mod+D hotkey-overlay-title="Mesa launcher" { spawn "mshell" "dmenu" "toggle"; }
+    Mod+Shift+D hotkey-overlay-title="Run application" { spawn "fuzzel"; }
+    Mod+P hotkey-overlay-title="Audio panel" { spawn "mshell" "panel" "toggle" "audio"; }
+    Mod+Shift+P hotkey-overlay-title="Microphone panel" { spawn "mshell" "panel" "toggle" "microphone"; }
+    Mod+N hotkey-overlay-title="Network panel" { spawn "mshell" "panel" "toggle" "network"; }
+    Mod+B hotkey-overlay-title="Bluetooth panel" { spawn "mshell" "panel" "toggle" "bluetooth"; }
+    Mod+T hotkey-overlay-title="Tray panel" { spawn "mshell" "panel" "toggle" "tray"; }
+    Mod+Tab hotkey-overlay-title="Window list" { spawn "mshell" "panel" "toggle" "windows"; }
+    Mod+Shift+Q hotkey-overlay-title="Control panel" { spawn "mshell" "panel" "toggle" "control"; }
+    Mod+Backslash hotkey-overlay-title="Toggle do not disturb" { spawn "mshell" "notifications" "toggle"; }
+    Mod+BracketLeft hotkey-overlay-title="Dismiss last notification" { spawn "mshell" "notifications" "dismissLast"; }
+    Mod+BracketRight hotkey-overlay-title="Dismiss all notifications" { spawn "mshell" "notifications" "dismissAll"; }
     Mod+L hotkey-overlay-title="Lock screen" { spawn "swaylock" "-f" "-c" "000000" "-kl"; }
     Mod+Q repeat=false { close-window; }
     Mod+Ctrl+Shift+Q { quit; }

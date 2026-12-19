@@ -9,6 +9,7 @@ in
       nixos.desktop
       nixos.podman
       nixos.niri
+      nixos.mesa-shell
       nixos.grub
       nixos.nvidia
       nixos.gdm
