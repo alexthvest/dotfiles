@@ -1,9 +1,10 @@
 {
   "theme": "Ayu Dark",
+  "vim_mode": true,
   "buffer_font_family": "JetBrains Mono",
   "buffer_font_size": 20,
   "ui_font_family": "JetBrains Mono",
-  "ui_font_size": 24,
+  "ui_font_size": 22,
   "terminal": {
     "font_family": "JetBrains Mono"
   },

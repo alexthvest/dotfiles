@@ -12,7 +12,6 @@ in
         user.alexthvest-firefox
         user.telegram
         user.bitwarden
-        user.throne
         user.distrobox
       ];
 

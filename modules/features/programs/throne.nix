@@ -1,7 +1,8 @@
 {
-  flake.modules.user.throne =
-    { pkgs, ... }:
-    {
-      packages = [ pkgs.throne ];
+  flake.modules.nixos.throne = {
+    programs.throne = {
+      enable = true;
+      tunMode.enable = true;
     };
+  };
 }
