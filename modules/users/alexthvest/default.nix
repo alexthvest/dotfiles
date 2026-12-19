@@ -10,6 +10,7 @@ in
         user.alexthvest-mesa-shell
         user.alexthvest-git
         user.alexthvest-zed
+        user.alexthvest-emacs
         user.alexthvest-firefox
         user.telegram
         user.bitwarden
