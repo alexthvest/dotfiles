@@ -10,6 +10,8 @@ in
         user.alexthvest-git
         user.alexthvest-zed
         user.alexthvest-firefox
+        user.telegram
+        user.bitwarden
         user.throne
         user.distrobox
       ];
