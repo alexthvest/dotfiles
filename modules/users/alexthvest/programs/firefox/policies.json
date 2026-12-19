@@ -66,6 +66,18 @@
         "Value": false,
         "Status": "locked"
       },
+      "extensions.activeThemeID": {
+        "Value": "default-theme@mozilla.org",
+        "Status": "user"
+      },
+      "widget.gtk.libadwaita-colors.enabled": {
+        "Value": false,
+        "Status": "user"
+      },
+      "layout.css.prefers-color-scheme.content-override": {
+        "Value": 2,
+        "Status": "user"
+      },
       "sidebar.revamp": {
         "Value": true,
         "Status": "user"
@@ -77,23 +89,37 @@
       "sidebar.position_start": {
         "Value": false,
         "Status": "user"
+      },
+      "sidebar.visibility": {
+        "Value": "always-show",
+        "Status": "user"
+      },
+      "sidebar.backupState": {
+        "Value": "{\"launcherVisible\":true,\"launcherExpanded\":true}",
+        "Status": "user"
+      },
+      "browser.uiCustomization.state": {
+        "Value": "{\"placements\":{\"nav-bar\":[\"back-button\",\"forward-button\",\"stop-reload-button\",\"urlbar-container\",\"downloads-button\",\"sidebar-button\"],\"TabsToolbar\":[],\"vertical-tabs\":[\"tabbrowser-tabs\"]},\"dirtyAreaCache\":[\"nav-bar\",\"TabsToolbar\",\"vertical-tabs\"],\"currentVersion\":26}",
+        "Status": "user"
       }
     },
     "ExtensionSettings": {
       "uBlock0@raymondhill.net": {
         "installation_mode": "normal_installed",
+        "default_area": "menupanel",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/uBlock0@raymondhill.net/latest.xpi"
       },
       "sponsorBlocker@ajay.app": {
         "installation_mode": "normal_installed",
+        "default_area": "menupanel",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/sponsorBlocker@ajay.app/latest.xpi"
       },
       "ATBC@EasonWong": {
-        "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ATBC@EasonWong/latest.xpi"
+        "installation_mode": "blocked"
       },
       "addon@darkreader.org": {
         "installation_mode": "normal_installed",
+        "default_area": "menupanel",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/addon@darkreader.org/latest.xpi"
       }
     }

@@ -10,9 +10,6 @@
     wrappers.url = "github:nix-community/nix-wrapper-modules";
     wrappers.inputs.nixpkgs.follows = "nixpkgs";
 
-    driftwm.url = "github:malbiruk/driftwm";
-    driftwm.inputs.nixpkgs.follows = "nixpkgs";
-
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
 
     stylix.url = "github:nix-community/stylix";

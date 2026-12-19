@@ -68,26 +68,6 @@
         "type": "github"
       }
     },
-    "driftwm": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797288793,
-        "narHash": "sha256-+zznD4d7cKLH6axHcRD+Kd5ajXiI3zHrMll7TefnJ58=",
-        "owner": "malbiruk",
-        "repo": "driftwm",
-        "rev": "37ba7a49c25831d47fed581c679febd36c3aa44f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "malbiruk",
-        "repo": "driftwm",
-        "type": "github"
-      }
-    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -264,7 +244,6 @@
     },
     "root": {
       "inputs": {
-        "driftwm": "driftwm",
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
         "nix-flatpak": "nix-flatpak",

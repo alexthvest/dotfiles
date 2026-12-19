@@ -1,19 +1,20 @@
 {
   "theme": "Ayu Dark",
   "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 20,
   "ui_font_family": "JetBrains Mono",
+  "ui_font_size": 24,
   "terminal": {
     "font_family": "JetBrains Mono"
   },
   "project_panel": {
     "dock": "left",
-    "default_width": 360,
-    "entry_spacing": "standard",
+    "default_width": 410,
     "sticky_scroll": false
   },
   "outline_panel": {
-    "dock": "left",
-    "default_width": 360
+    "dock": "right",
+    "default_width": 410
   },
   "git_panel": {
     "dock": "left",

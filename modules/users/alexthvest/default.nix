@@ -6,7 +6,7 @@ in
   flake.modules.nixos.alexthvest = {
     users.users.alexthvest = { ... }: {
       imports = [
-        user.alexthvest-driftwm
+        user.alexthvest-niri
         user.alexthvest-git
         user.alexthvest-zed
         user.alexthvest-firefox
