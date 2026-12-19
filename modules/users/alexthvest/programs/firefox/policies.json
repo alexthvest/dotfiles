@@ -3,6 +3,10 @@
     "DisableAppUpdate": true,
     "DisableTelemetry": true,
     "DisableFirefoxStudies": true,
+    "DisableFormHistory": true,
+    "PasswordManagerEnabled": false,
+    "AutofillAddressEnabled": false,
+    "AutofillCreditCardEnabled": false,
     "DontCheckDefaultBrowser": true,
     "OverrideFirstRunPage": "",
     "OverridePostUpdatePage": "",
@@ -38,16 +42,59 @@
       "Default": {
         "Value": "blocked",
         "Locked": true
+      }
+    },
+    "VisualSearchEnabled": false,
+    "Preferences": {
+      "browser.ml.enable": {
+        "Value": false,
+        "Status": "locked"
       },
-      "Translations": {
-        "Value": "available",
-        "Locked": false
+      "browser.ml.pageAssist.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "places.semanticHistory.featureGate": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "signon.autofillForms": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "signon.generation.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "sidebar.revamp": {
+        "Value": true,
+        "Status": "user"
+      },
+      "sidebar.verticalTabs": {
+        "Value": true,
+        "Status": "user"
+      },
+      "sidebar.position_start": {
+        "Value": false,
+        "Status": "user"
       }
     },
     "ExtensionSettings": {
       "uBlock0@raymondhill.net": {
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/uBlock0@raymondhill.net/latest.xpi"
+      },
+      "sponsorBlocker@ajay.app": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/sponsorBlocker@ajay.app/latest.xpi"
+      },
+      "ATBC@EasonWong": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ATBC@EasonWong/latest.xpi"
+      },
+      "addon@darkreader.org": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/addon@darkreader.org/latest.xpi"
       }
     }
   }
