@@ -11,7 +11,7 @@ in
       nixos.niri
       nixos.grub
       nixos.nvidia
-      nixos.regreet
+      nixos.gdm
       nixos.throne
       nixos.alexthvest
     ];
