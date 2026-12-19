@@ -10,18 +10,26 @@ in
       nixos.nvidia
       nixos.tuigreet
       nixos.niri
+      nixos.podman
       nixos.throne
     ];
 
     networking.hostName = "alvoid-desktop";
     time.timeZone = "Europe/Moscow";
 
+    environment.sessionVariables.TERMINAL = "emacs-vterm";
+    xdg.terminal-exec = {
+      enable = true;
+      settings.default = [ "emacs-vterm.desktop" ];
+    };
+
     users.accounts.alexthvest = { ... }: {
       imports = [
-        user.foot
         user.fuzzel
         user.git
+        user.distrobox
         user.emacs
+        user.emacs-vterm
         user.firefox
         user.telegram
         user.bitwarden

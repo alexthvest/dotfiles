@@ -8,6 +8,7 @@ in
       nixos.base
       nixos.grub
       nixos.pipewire
+      nixos.xdg-user-dirs
       nixos.flatpak
     ];
   };
