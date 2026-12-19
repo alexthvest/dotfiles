@@ -9,6 +9,7 @@ in
       nixos.pipewire
       nixos.users
       nixos.flatpak
+      nixos.stylix
     ];
   };
 }
