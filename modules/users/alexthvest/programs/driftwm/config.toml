@@ -1,0 +1,7 @@
+[[outputs]]
+name = "*"
+mode = "max"
+scale = 1.25
+
+[keybindings]
+"ctrl+Print" = "spawn driftwm msg screenshot window -o - | wl-copy"
