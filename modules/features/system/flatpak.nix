@@ -81,11 +81,23 @@
       config = {
         services.flatpak = {
           enable = true;
-          update.auto.enable = true;
+          update = {
+            # Reconcile installed applications even when the saved state is unchanged.
+            onActivation = true;
+            auto.enable = true;
+          };
           packages = lib.unique (
             lib.concatMap (user: user.programs.flatpak.packages) (lib.attrValues config.users.users)
           );
         };
+
+        systemd.services = lib.genAttrs [
+          "flatpak-managed-install"
+          "flatpak-managed-install-timer"
+        ] (_: {
+          wants = [ "network-online.target" ];
+          after = [ "network-online.target" ];
+        });
 
         xdg.portal.enable = true;
 

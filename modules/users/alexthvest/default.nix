@@ -9,6 +9,7 @@ in
         user.alexthvest-git
         user.alexthvest-zed
         user.alexthvest-firefox
+        user.throne
         user.distrobox
       ];
 
