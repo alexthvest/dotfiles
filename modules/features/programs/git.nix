@@ -5,7 +5,7 @@
     ];
 
     settings = {
-      init.defaultBranch = lib.mkDefault "master";
+      init.defaultBranch = lib.mkOptionDefault "master";
     };
   };
 }

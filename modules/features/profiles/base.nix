@@ -5,6 +5,7 @@ in
 {
   flake.modules.nixos.base = {
     imports = [
+      nixos.users
       nixos.bash
       nixos.openssh
       nixos.firewall

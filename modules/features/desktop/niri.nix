@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config.flake.lib) userConfig;
+in
 {
   flake.modules.nixos.niri =
     {
@@ -6,37 +10,74 @@
       pkgs,
       ...
     }:
+    let
+      cfg = config.programs.niri;
+      desktopUsers = lib.filterAttrs (_: user: user.isNormalUser) config.users.users;
+      defaultConfig = "${cfg.package.doc}/share/doc/niri/default-config.kdl";
+    in
     {
-      programs.niri = {
-        enable = true;
-        useNautilus = false;
+      options.users.users = lib.mkOption {
+        type = lib.types.attrsOf (
+          lib.types.submoduleWith {
+            class = "user";
+            shorthandOnlyDefinesConfig = true;
+            modules = [
+              (userConfig "niri")
+              {
+                options.programs.niri.configFile = lib.mkOption {
+                  type = lib.types.nullOr lib.types.path;
+                  default = null;
+                  description = "Niri KDL file for this account.";
+                };
+              }
+            ];
+          }
+        );
       };
 
-      environment.etc."niri/config.kdl".source = ./niri.kdl;
-      system.checks = [
-        (pkgs.runCommand "check-niri-config" { } ''
-          ${lib.getExe config.programs.niri.package} validate --config ${./niri.kdl}
-          touch "$out"
-        '')
-      ];
+      config = {
+        programs.niri = {
+          enable = true;
+          useNautilus = false;
+        };
 
-      environment.systemPackages = with pkgs; [
-        mako
-        playerctl
-        xwayland-satellite
-      ];
+        environment.etc = lib.mapAttrs' (
+          _: user:
+          let
+            file = user.programs.niri.configFile;
+            source = if file == null then defaultConfig else file;
+          in
+          lib.nameValuePair "niri/users/${user.name}.kdl" {
+            source = pkgs.runCommand "niri-${user.name}.kdl" { } ''
+              cat > "$out" <<'EOF'
+              include "${source}"
+              EOF
+              ${lib.getExe cfg.package} validate --config "$out"
+            '';
+          }
+        ) desktopUsers;
 
-      xdg.portal.config.niri."org.freedesktop.impl.portal.Settings" = "gtk";
+        environment.sessionVariables.NIRI_CONFIG = "/etc/niri/users/$USER.kdl";
+        systemd.user.services.niri.environment.NIRI_CONFIG = "/etc/niri/users/%u.kdl";
 
-      services.dbus.packages = [ pkgs.mako ];
-      systemd.packages = [ pkgs.mako ];
+        environment.systemPackages = with pkgs; [
+          mako
+          playerctl
+          xwayland-satellite
+        ];
 
-      systemd.user.services.niri-polkit-agent = {
-        description = "Polkit authentication agent for Niri";
-        after = [ "niri.service" ];
-        partOf = [ "niri.service" ];
-        wantedBy = [ "niri.service" ];
-        serviceConfig.ExecStart = lib.getExe pkgs.lxqt.lxqt-policykit;
+        xdg.portal.config.niri."org.freedesktop.impl.portal.Settings" = "gtk";
+
+        services.dbus.packages = [ pkgs.mako ];
+        systemd.packages = [ pkgs.mako ];
+
+        systemd.user.services.niri-polkit-agent = {
+          description = "Polkit authentication agent for Niri";
+          after = [ "niri.service" ];
+          partOf = [ "niri.service" ];
+          wantedBy = [ "niri.service" ];
+          serviceConfig.ExecStart = lib.getExe pkgs.lxqt.lxqt-policykit;
+        };
       };
     };
 }

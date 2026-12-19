@@ -6,8 +6,8 @@ in
   flake.modules.nixos.desktop = {
     imports = [
       nixos.base
+      nixos.grub
       nixos.pipewire
-      nixos.users
       nixos.flatpak
     ];
   };

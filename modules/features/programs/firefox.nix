@@ -1,7 +1,13 @@
+{ config, ... }:
+let
+  inherit (config.flake.lib) userConfig;
+in
 {
   flake.modules.user.firefox =
     { config, lib, ... }:
     {
+      imports = [ (userConfig "firefox") ];
+
       options.programs.firefox.policies = lib.mkOption {
         type = lib.types.nullOr lib.types.path;
         default = null;

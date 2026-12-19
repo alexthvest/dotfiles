@@ -18,10 +18,14 @@
         ])
         && !(lib.hasInfix "/" component);
 
+      packages = lib.unique (
+        lib.concatMap (user: user.programs.flatpak.packages) (lib.attrValues config.users.accounts)
+      );
+
       userExtensions = lib.filterAttrs (_: extensions: extensions != { }) (
         lib.mapAttrs (
           _: user: lib.filterAttrs (_: extension: extension.files != { }) user.programs.flatpak.extensions
-        ) config.users.users
+        ) config.users.accounts
       );
 
       extensionFilesScript =
@@ -79,7 +83,7 @@
         );
       };
 
-      config = {
+      config = lib.mkIf (packages != [ ] || userExtensions != { }) {
         services.flatpak = {
           enable = true;
           update = {
@@ -87,9 +91,7 @@
             onActivation = true;
             auto.enable = true;
           };
-          packages = lib.unique (
-            lib.concatMap (user: user.programs.flatpak.packages) (lib.attrValues config.users.users)
-          );
+          inherit packages;
         };
 
         systemd.services = lib.genAttrs [

@@ -1,30 +1,42 @@
 { inputs, config, ... }:
 let
-  inherit (config.flake.modules) nixos;
+  inherit (config.flake.modules) nixos user;
 in
 {
-  flake.modules.nixos.alvoid-desktop = { lib, ... }: {
+  flake.modules.nixos.machine-alvoid-desktop = {
     imports = [
       ./_hardware.nix
       nixos.desktop
-      nixos.niri
-      nixos.grub
       nixos.nvidia
       nixos.tuigreet
+      nixos.niri
       nixos.throne
-      nixos.alexthvest
     ];
 
     networking.hostName = "alvoid-desktop";
-
     time.timeZone = "Europe/Moscow";
-    time.hardwareClockInLocalTime = true;
+
+    users.accounts.alexthvest = { ... }: {
+      imports = [
+        user.foot
+        user.fuzzel
+        user.git
+        user.emacs
+        user.firefox
+        user.telegram
+        user.bitwarden
+        user.hytale
+      ];
+
+      isNormalUser = true;
+      extraGroups = [ "wheel" ];
+    };
 
     # Keep the installer's value if adopting an existing NixOS installation.
     system.stateVersion = "26.11";
   };
 
   flake.nixosConfigurations.alvoid-desktop = inputs.nixpkgs.lib.nixosSystem {
-    modules = [ nixos.alvoid-desktop ];
+    modules = [ nixos.machine-alvoid-desktop ];
   };
 }
