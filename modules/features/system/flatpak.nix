@@ -4,6 +4,7 @@
     {
       config,
       lib,
+      options,
       pkgs,
       ...
     }:
@@ -43,9 +44,9 @@
               {
                 options.programs.flatpak = {
                   packages = lib.mkOption {
-                    type = lib.types.listOf lib.types.str;
+                    type = options.services.flatpak.packages.type;
                     default = [ ];
-                    description = "Flatpak application IDs requested by this account.";
+                    description = "Flatpak applications requested by this account.";
                   };
 
                   extensions = lib.mkOption {

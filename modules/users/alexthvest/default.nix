@@ -13,6 +13,7 @@ in
         user.alexthvest-firefox
         user.telegram
         user.bitwarden
+        user.hytale
         user.distrobox
       ];
 
