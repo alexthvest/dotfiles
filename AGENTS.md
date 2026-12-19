@@ -4,7 +4,11 @@
 
 - Put host-specific settings in `modules/machines/<host>/default.nix`. Define `flake.nixosConfigurations.<host>` and `flake.modules.nixos.machine-<host>` there. Import `./_hardware.nix` explicitly from the machine module.
 - Compose shared configurations in `modules/features/profiles/`. Extend a profile when the change applies to every host that uses it. Enable host-specific features in the machine module.
-- Put reusable NixOS services and settings in `modules/features/system/` and reusable application wrapper definitions in `modules/features/programs/`.
+- Put reusable features in `modules/features/` according to their responsibility.
+  - `desktop/` contains display managers, compositors, graphics drivers, and audio services.
+  - `networking/` contains firewall, remote access, and proxy services.
+  - `programs/` contains application features, wrappers, and application management such as Flatpak.
+  - `system/` contains core operating system features, including boot, shell, Nix, and user module infrastructure.
 - Keep account settings and per-user imports in `modules/users/<user>/default.nix`. Put application-specific user settings in `modules/users/<user>/programs/<program>/default.nix`.
 
 ## Dendritic Module Pattern

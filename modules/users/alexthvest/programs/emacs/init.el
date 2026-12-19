@@ -31,6 +31,4 @@
 (require 'clojure-mode)
 (require 'cider)
 
-(tramp-enable-distrobox-method)
-
 (add-hook 'clojure-mode-hook #'eglot-ensure)

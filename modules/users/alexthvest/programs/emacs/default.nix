@@ -14,7 +14,6 @@
           epkgs.corfu
           epkgs.clojure-mode
           epkgs.cider
-          epkgs.vterm
           pkgs.jetbrains-mono
         ];
         earlyConfigFile = builtins.readFile ./early-init.el;
