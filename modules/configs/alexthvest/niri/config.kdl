@@ -1,3 +1,7 @@
+environment {
+    TERMINAL "xdg-terminal-exec"
+}
+
 input {
     keyboard {
         numlock
@@ -30,7 +34,7 @@ window-rule {
 }
 
 binds {
-    Mod+Return hotkey-overlay-title="Open terminal" { spawn "emacs-vterm"; }
+    Mod+Return hotkey-overlay-title="Open terminal" { spawn "xdg-terminal-exec"; }
     Mod+D hotkey-overlay-title="Run application" { spawn "fuzzel"; }
     Mod+Q repeat=false { close-window; }
     Mod+Ctrl+Shift+Q { quit; }
