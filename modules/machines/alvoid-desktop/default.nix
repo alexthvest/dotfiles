@@ -10,6 +10,7 @@ in
       nixos.nvidia
       nixos.tuigreet
       nixos.niri
+      nixos.yazi-file-chooser
       nixos.podman
       nixos.throne
     ];
@@ -21,8 +22,9 @@ in
       imports = [
         user.fuzzel
         user.git
-        user.distrobox
-        user.emacs-vterm
+        user.dev
+        user.kitty
+        user.yazi
         user.firefox
         user.telegram
         user.bitwarden

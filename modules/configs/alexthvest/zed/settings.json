@@ -1,0 +1,56 @@
+{
+  "theme": "Ayu Dark",
+  "vim_mode": true,
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 20,
+  "ui_font_family": "JetBrains Mono",
+  "ui_font_size": 22,
+  "terminal": {
+    "font_family": "JetBrains Mono"
+  },
+  "project_panel": {
+    "dock": "left",
+    "default_width": 410,
+    "sticky_scroll": false
+  },
+  "outline_panel": {
+    "dock": "right",
+    "default_width": 410
+  },
+  "git_panel": {
+    "dock": "left",
+    "default_width": 360
+  },
+  "disable_ai": true,
+  "agent": {
+    "enabled": false,
+    "button": false
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "title_bar": {
+    "show_onboarding_banner": false,
+    "show_user_picture": false,
+    "show_user_menu": false,
+    "show_sign_in": false,
+    "show_menus": false
+  },
+  "collaboration_panel": {
+    "button": false
+  },
+  "show_call_status_icon": false,
+  "minimap": {
+    "show": "never"
+  },
+  "toolbar": {
+    "quick_actions": false,
+    "selections_menu": false,
+    "agent_review": false
+  },
+  "tab_bar": {
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false
+  }
+}

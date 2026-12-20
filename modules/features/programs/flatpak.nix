@@ -18,9 +18,11 @@
         ])
         && !(lib.hasInfix "/" component);
 
-      packages = lib.unique (
+      # nix-flatpak stops at the first error. Install remote apps before standalone bundles.
+      bySource = lib.partition (package: package.bundle == null) (lib.unique (
         lib.concatMap (user: user.programs.flatpak.packages) (lib.attrValues config.users.accounts)
-      );
+      ));
+      packages = bySource.right ++ bySource.wrong;
 
       userExtensions = lib.filterAttrs (_: extensions: extensions != { }) (
         lib.mapAttrs (
@@ -94,13 +96,16 @@
           inherit packages;
         };
 
-        systemd.services = lib.genAttrs [
-          "flatpak-managed-install"
-          "flatpak-managed-install-timer"
-        ] (_: {
+        systemd.services.flatpak-managed-install = {
+          # Attach directly to the desktop boot target, even when default.target is bypassed.
+          wantedBy = lib.mkForce [ "graphical.target" ];
           wants = [ "network-online.target" ];
           after = [ "network-online.target" ];
-        });
+        };
+
+        # A missed weekly update and the boot install must share one transaction.
+        systemd.timers.flatpak-managed-install-timer.timerConfig.Unit =
+          lib.mkForce "flatpak-managed-install.service";
 
         xdg.portal.enable = true;
 

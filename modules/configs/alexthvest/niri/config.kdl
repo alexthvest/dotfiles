@@ -24,6 +24,10 @@ layout {
     focus-ring { width 2; }
 }
 
+overview {
+    workspace-shadow { off; }
+}
+
 prefer-no-csd
 
 screenshot-path null
@@ -33,7 +37,16 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="^org[.]yazi[.]FileChooser$"
+    open-floating true
+    open-focused true
+    default-column-width { proportion 0.6; }
+    default-window-height { proportion 0.6; }
+}
+
 binds {
+    Mod+E hotkey-overlay-title="Open file manager" { spawn "kitty" "--" "yazi"; }
     Mod+Return hotkey-overlay-title="Open terminal" { spawn "xdg-terminal-exec"; }
     Mod+D hotkey-overlay-title="Run application" { spawn "fuzzel"; }
     Mod+Q repeat=false { close-window; }

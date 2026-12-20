@@ -13,7 +13,10 @@
         wantedBy = [ "graphical-session.target" ];
         partOf = [ "graphical-session.target" ];
 
-        # Throne stores preferences and profiles together. Only manage the toggle.
+        # Throne looks up the capability-bearing ThroneCore wrapper on PATH.
+        path = [ (builtins.dirOf config.security.wrapperDir) ];
+
+        # Restore TUN on startup without replacing profiles or other preferences.
         preStart = ''
           ${pkgs.python3}/bin/python3 - <<'PY'
           import os
@@ -25,7 +28,10 @@
           directory.mkdir(mode=0o700, parents=True, exist_ok=True)
           with sqlite3.connect(directory / "throne.db") as db:
               db.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
-              db.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('remember_enable', 'true')")
+              db.execute("""
+                  INSERT OR REPLACE INTO settings (key, value)
+                  VALUES ('remember_enable', 'true'), ('tun_mode_enabled', 'true')
+              """)
           PY
         '';
 

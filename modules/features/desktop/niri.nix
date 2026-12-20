@@ -29,6 +29,12 @@ in
                   default = null;
                   description = "Niri KDL file for this account.";
                 };
+
+                options.programs.niri.wallpaper = lib.mkOption {
+                  type = lib.types.nullOr lib.types.path;
+                  default = null;
+                  description = "Wallpaper to display on all Niri outputs.";
+                };
               }
             ];
           }
@@ -45,12 +51,16 @@ in
           _: user:
           let
             file = user.programs.niri.configFile;
+            inherit (user.programs.niri) wallpaper;
             source = if file == null then defaultConfig else file;
           in
           lib.nameValuePair "niri/users/${user.name}.kdl" {
             source = pkgs.runCommand "niri-${user.name}.kdl" { } ''
               cat > "$out" <<'EOF'
               include "${source}"
+              ${lib.optionalString (wallpaper != null) ''
+                spawn-at-startup "${lib.getExe pkgs.swaybg}" "-i" "${wallpaper}" "-m" "fill"
+              ''}
               EOF
               ${lib.getExe cfg.package} validate --config "$out"
             '';
